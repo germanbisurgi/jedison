@@ -73,7 +73,7 @@ class InstanceArray extends Instance {
   setDefaultValue () {
     const schemaDefault = getSchemaDefault(this.schema)
 
-    if (isSet(schemaDefault)) {
+    if (isSet(schemaDefault) && !this.hasInitialValue) {
       this.setValue(schemaDefault)
     }
   }

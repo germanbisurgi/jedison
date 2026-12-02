@@ -1,3 +1,7 @@
+### 1.32.1
+
+- Fixed a non-required property with a `default` showing and holding the default instead of its value from `data` when `deactivateNonRequired` is on (issue #91). Editing a sibling field silently changed the data to the default. The default now only applies when the property has no value
+
 ### 1.32.0
 
 - Added `setLanguage(language)` (issue #89) to change the language at runtime

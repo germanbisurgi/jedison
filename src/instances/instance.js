@@ -53,6 +53,12 @@ class Instance extends EventEmitter {
     this.value = isSet(config.value) ? config.value : undefined
 
     /**
+     * Whether a value was passed in. The schema default must not overwrite it (issue #91).
+     * @type {boolean}
+     */
+    this.hasInitialValue = isSet(config.value)
+
+    /**
      * The active state of this instance. If false the editor is not participating
      * in the value.
      * @type {boolean}
@@ -215,7 +221,7 @@ class Instance extends EventEmitter {
   setDefaultValue () {
     const schemaDefault = getSchemaDefault(this.schema)
 
-    if (isSet(schemaDefault)) {
+    if (isSet(schemaDefault) && !this.hasInitialValue) {
       this.setValue(schemaDefault, false)
     }
 
