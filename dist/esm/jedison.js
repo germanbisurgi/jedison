@@ -2163,6 +2163,7 @@ class Instance extends EventEmitter {
     this.schema = config.schema;
     this.originalSchema = config.originalSchema ?? clone(config.schema);
     this.value = isSet(config.value) ? config.value : void 0;
+    this.hasInitialValue = isSet(config.value);
     this.isActive = true;
     this.parent = config.parent || null;
     this.children = [];
@@ -2270,7 +2271,7 @@ class Instance extends EventEmitter {
   }
   setDefaultValue() {
     const schemaDefault = getSchemaDefault(this.schema);
-    if (isSet(schemaDefault)) {
+    if (isSet(schemaDefault) && !this.hasInitialValue) {
       this.setValue(schemaDefault, false);
     }
     const enforceConst = getSchemaXOption(this.schema, "enforceConst") ?? this.jedison.getOption("enforceConst");
@@ -3778,7 +3779,7 @@ class InstanceArray extends Instance {
   }
   setDefaultValue() {
     const schemaDefault = getSchemaDefault(this.schema);
-    if (isSet(schemaDefault)) {
+    if (isSet(schemaDefault) && !this.hasInitialValue) {
       this.setValue(schemaDefault);
     }
   }
