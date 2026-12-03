@@ -8105,7 +8105,7 @@ class JsonWalker {
     }
   }
 }
-const version = "1.32.1";
+const version = "1.32.2";
 class Jedison extends EventEmitter {
   /**
    * Creates a Jedison instance.
