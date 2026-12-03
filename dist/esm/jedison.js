@@ -12531,6 +12531,7 @@ class ThemeBootstrap5 extends Theme {
     const fieldset = document.createElement("fieldset");
     fieldset.setAttribute("role", "group");
     fieldset.classList.add("card");
+    fieldset.classList.add("d-block");
     fieldset.classList.add("mb-3");
     return fieldset;
   }
