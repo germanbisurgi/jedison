@@ -1,3 +1,7 @@
+### 1.32.3
+
+- Fixed `x-titleIconClass` being ignored by checkboxes and by string, number and object radios: the icon now shows in their legend like on other fields
+
 ### 1.32.2
 
 - Makes legends compatible with CoreUI
