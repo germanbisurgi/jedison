@@ -23,6 +23,7 @@ class EditorNumberRadios extends EditorNumber {
       titles: getSchemaXOption(this.instance.schema, 'enumTitles') || getSchemaEnum(this.instance.schema),
       id: this.getIdFromPath(this.instance.path),
       titleHidden: getSchemaXOption(this.instance.schema, 'titleHidden'),
+      titleIconClass: getSchemaXOption(this.instance.schema, 'titleIconClass'),
       inline: getSchemaXOption(this.instance.schema, 'format') === 'radios-inline',
       info: this.getInfo()
     })

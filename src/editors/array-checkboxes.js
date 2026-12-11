@@ -126,6 +126,7 @@ class EditorArrayCheckboxes extends Editor {
       titles: titles,
       id: this.getIdFromPath(this.instance.path),
       titleHidden: getSchemaXOption(this.instance.schema, 'titleHidden'),
+      titleIconClass: getSchemaXOption(this.instance.schema, 'titleIconClass'),
       inline: getSchemaXOption(this.instance.schema, 'format') === 'checkboxes-inline',
       info: this.getInfo()
     })
@@ -151,6 +152,7 @@ class EditorArrayCheckboxes extends Editor {
       titles: titles,
       id: this.getIdFromPath(this.instance.path),
       titleHidden: getSchemaXOption(this.instance.schema, 'titleHidden'),
+      titleIconClass: getSchemaXOption(this.instance.schema, 'titleIconClass'),
       inline: getSchemaXOption(this.instance.schema, 'format') === 'checkboxes-inline',
       info: this.getInfo()
     })

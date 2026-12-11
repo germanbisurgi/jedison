@@ -23,6 +23,7 @@ class EditorObjectRadios extends Editor {
       titles: enumTitles,
       id: this.getIdFromPath(this.instance.path),
       titleHidden: getSchemaXOption(this.instance.schema, 'titleHidden'),
+      titleIconClass: getSchemaXOption(this.instance.schema, 'titleIconClass'),
       inline: inline,
       info: this.getInfo()
     })

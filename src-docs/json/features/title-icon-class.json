@@ -15,6 +15,45 @@
       "x-titleIconClass": "fas fa-comment",
       "x-format": "textarea",
       "description": "Textarea with a title icon."
+    },
+    "size": {
+      "type": "string",
+      "title": "Size",
+      "x-titleIconClass": "fas fa-ruler",
+      "x-format": "radios-inline",
+      "enum": [
+        "small",
+        "medium",
+        "large"
+      ],
+      "description": "String radios with a title icon."
+    },
+    "rating": {
+      "type": "integer",
+      "title": "Rating",
+      "x-titleIconClass": "fas fa-star",
+      "x-format": "radios",
+      "enum": [
+        1,
+        2,
+        3
+      ],
+      "description": "Number radios with a title icon."
+    },
+    "tags": {
+      "type": "array",
+      "title": "Tags",
+      "x-titleIconClass": "fas fa-tags",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "red",
+          "green",
+          "blue"
+        ]
+      },
+      "description": "Checkboxes with a title icon."
     }
   }
 }
