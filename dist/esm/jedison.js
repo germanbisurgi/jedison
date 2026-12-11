@@ -4139,6 +4139,7 @@ class EditorStringRadios extends EditorString {
       titles: getSchemaXOption(this.instance.schema, "enumTitles") || values,
       id: this.getIdFromPath(this.instance.path),
       titleHidden: getSchemaXOption(this.instance.schema, "titleHidden"),
+      titleIconClass: getSchemaXOption(this.instance.schema, "titleIconClass"),
       inline: getSchemaXOption(this.instance.schema, "format") === "radios-inline",
       info: this.getInfo()
     });
@@ -4508,6 +4509,7 @@ class EditorNumberRadios extends EditorNumber {
       titles: getSchemaXOption(this.instance.schema, "enumTitles") || getSchemaEnum(this.instance.schema),
       id: this.getIdFromPath(this.instance.path),
       titleHidden: getSchemaXOption(this.instance.schema, "titleHidden"),
+      titleIconClass: getSchemaXOption(this.instance.schema, "titleIconClass"),
       inline: getSchemaXOption(this.instance.schema, "format") === "radios-inline",
       info: this.getInfo()
     });
@@ -5397,6 +5399,7 @@ class EditorObjectRadios extends Editor {
       titles: enumTitles,
       id: this.getIdFromPath(this.instance.path),
       titleHidden: getSchemaXOption(this.instance.schema, "titleHidden"),
+      titleIconClass: getSchemaXOption(this.instance.schema, "titleIconClass"),
       inline,
       info: this.getInfo()
     });
@@ -7274,6 +7277,7 @@ class EditorArrayCheckboxes extends Editor {
       titles,
       id: this.getIdFromPath(this.instance.path),
       titleHidden: getSchemaXOption(this.instance.schema, "titleHidden"),
+      titleIconClass: getSchemaXOption(this.instance.schema, "titleIconClass"),
       inline: getSchemaXOption(this.instance.schema, "format") === "checkboxes-inline",
       info: this.getInfo()
     });
@@ -7293,6 +7297,7 @@ class EditorArrayCheckboxes extends Editor {
       titles,
       id: this.getIdFromPath(this.instance.path),
       titleHidden: getSchemaXOption(this.instance.schema, "titleHidden"),
+      titleIconClass: getSchemaXOption(this.instance.schema, "titleIconClass"),
       inline: getSchemaXOption(this.instance.schema, "format") === "checkboxes-inline",
       info: this.getInfo()
     });
