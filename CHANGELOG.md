@@ -1,3 +1,11 @@
+### 1.32.4
+
+- Fixed a property turned on with the properties toggle being added last instead of taking its `x-propertyOrder` place (issue #92)
+- Fixed `nav-*` arrays never refreshing their title template, e.g. `{{ value.length }}` stayed at its initial value (issue #93)
+- Fixed `x-format: grid` objects used as `table-object` rows losing their inputs after a change; inside a table the grid is now ignored (issue #94)
+- Hid the type switcher on read-only instances, where it can't be used (issue #95)
+- Updated dev dependencies to patched versions (security)
+
 ### 1.32.3
 
 - Fixed `x-titleIconClass` being ignored by checkboxes and by string, number and object radios: the icon now shows in their legend like on other fields

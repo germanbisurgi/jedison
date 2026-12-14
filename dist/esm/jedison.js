@@ -3589,6 +3589,7 @@ class InstanceObject extends Instance {
       value: clone(value)
     });
     this.children.push(instance);
+    this.sortChildrenByPropertyOrder();
     this.value[key] = instance.getValue();
     const deactivateNonRequired = getSchemaXOption(this.schema, "deactivateNonRequired") ?? this.jedison.getOption("deactivateNonRequired");
     if (!this.isRequired(key) && isSet(deactivateNonRequired) && deactivateNonRequired === true && !activate) {
@@ -4953,7 +4954,12 @@ class EditorObject extends Editor {
     }
   }
   refreshEditors() {
-    this.control.childrenSlot.replaceChildren();
+    const slot = this.control.childrenSlot;
+    const active = this.instance.children.filter((child) => child.isActive).map((child) => child.ui.control.container);
+    const inPlace = slot.children.length === active.length && active.every((container, index2) => slot.children[index2] === container);
+    if (!inPlace) {
+      slot.replaceChildren();
+    }
     this.instance.children.forEach((child) => {
       const optIn = this.theme.getCheckboxControl({
         id: child.path + "-opt-in",
@@ -5020,6 +5026,11 @@ class EditorObjectGrid extends EditorObject {
     return getSchemaType(schema) === "object" && getSchemaXOption(schema, "format") === "grid";
   }
   refreshEditors() {
+    var _a;
+    if (getSchemaXOption(((_a = this.instance.parent) == null ? void 0 : _a.schema) ?? {}, "format") === "table-object") {
+      super.refreshEditors();
+      return;
+    }
     while (this.control.childrenSlot.firstChild) {
       this.control.childrenSlot.removeChild(this.control.childrenSlot.lastChild);
     }
@@ -6466,6 +6477,7 @@ class EditorArrayNav extends EditorArray {
     });
     this.refreshSortable(tabList);
     this.refreshDisabledState();
+    this.refreshTemplates();
     this.refreshAddBtn();
     this.refreshDeleteAllBtn();
     this.refreshJsonData();
@@ -6604,6 +6616,7 @@ class EditorMultiple extends Editor {
         this.theme.setSwitcherOptionActive(btn, index2 === this.instance.index);
       });
     }
+    this.control.switcher.container.style.display = this.instance.isReadOnly() ? "none" : "";
     if (this.disabled || this.instance.isReadOnly()) {
       this.instance.activeInstance.ui.disable();
     } else {
