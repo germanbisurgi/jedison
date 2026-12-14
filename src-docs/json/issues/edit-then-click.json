@@ -1,0 +1,14 @@
+{
+  "title": "Edit a field, then click a radio",
+  "description": "Typing in a field and clicking a radio right away must select it: the first click must not be lost.",
+  "type": "object",
+  "properties": {
+    "name": { "type": "string", "title": "Name" },
+    "size": {
+      "type": "string",
+      "title": "Size",
+      "enum": ["small", "medium", "large"],
+      "x-format": "radios-inline"
+    }
+  }
+}

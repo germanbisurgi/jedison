@@ -1,0 +1,19 @@
+{
+  "title": "Issue 93 - nav arrays refresh their title template",
+  "type": "object",
+  "properties": {
+    "items": {
+      "type": "array",
+      "title": "Items ({{ value.length }})",
+      "x-format": "nav-vertical",
+      "default": [{ "id": "x" }, { "id": "y" }],
+      "items": {
+        "type": "object",
+        "title": "Item",
+        "properties": {
+          "id": { "type": "string", "title": "Id" }
+        }
+      }
+    }
+  }
+}

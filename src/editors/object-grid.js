@@ -11,6 +11,13 @@ class EditorObjectGrid extends EditorObject {
   }
 
   refreshEditors () {
+    // A table-object row puts each property into its own table cell, so the grid
+    // would pull them out of their cells (issue #94). Keep the plain object layout.
+    if (getSchemaXOption(this.instance.parent?.schema ?? {}, 'format') === 'table-object') {
+      super.refreshEditors()
+      return
+    }
+
     while (this.control.childrenSlot.firstChild) {
       this.control.childrenSlot.removeChild(this.control.childrenSlot.lastChild)
     }

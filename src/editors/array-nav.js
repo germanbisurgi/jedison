@@ -178,6 +178,7 @@ class EditorArrayNav extends EditorArray {
 
     this.refreshSortable(tabList)
     this.refreshDisabledState()
+    this.refreshTemplates()
     this.refreshAddBtn()
     this.refreshDeleteAllBtn()
     this.refreshJsonData()

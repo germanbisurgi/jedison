@@ -326,7 +326,16 @@ class EditorObject extends Editor {
   }
 
   refreshEditors () {
-    this.control.childrenSlot.replaceChildren()
+    // Detach the fields only when the active ones changed. A field's change event
+    // fires on the mousedown of the next click; re-attaching every field then
+    // makes the mouseup land on a detached node and the click is lost.
+    const slot = this.control.childrenSlot
+    const active = this.instance.children.filter((child) => child.isActive).map((child) => child.ui.control.container)
+    const inPlace = slot.children.length === active.length && active.every((container, index) => slot.children[index] === container)
+
+    if (!inPlace) {
+      slot.replaceChildren()
+    }
 
     this.instance.children.forEach((child) => {
       const showOptIn = true

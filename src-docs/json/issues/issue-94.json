@@ -1,0 +1,21 @@
+{
+  "title": "Issue 94 - grid objects as table-object rows keep their inputs",
+  "type": "object",
+  "properties": {
+    "entries": {
+      "type": "array",
+      "title": "Entries",
+      "x-format": "table-object",
+      "default": [{ "text": "a", "weight": 1 }, { "text": "b", "weight": 2 }],
+      "items": {
+        "type": "object",
+        "title": "Entry",
+        "x-format": "grid",
+        "properties": {
+          "text": { "type": "string", "title": "Text" },
+          "weight": { "type": "number", "title": "Weight", "enum": [1, 2, 3] }
+        }
+      }
+    }
+  }
+}
