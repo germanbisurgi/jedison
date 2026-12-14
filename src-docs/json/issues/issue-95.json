@@ -1,0 +1,42 @@
+{
+  "title": "Issue 95 - no type switcher on read-only instances",
+  "type": "object",
+  "x-switcherInput": "select-inline",
+  "properties": {
+    "editable": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "title": "Editable",
+      "x-switcherInput": "select-inline"
+    },
+    "locked": {
+      "type": "object",
+      "title": "Locked",
+      "readOnly": true,
+      "properties": {
+        "nummer": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Nummer",
+          "x-switcherInput": "select-inline"
+        },
+        "bemerkung": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "title": "Bemerkung",
+          "x-switcherInput": "select-inline"
+        }
+      },
+      "default": {
+        "nummer": "VF-12",
+        "bemerkung": null
+      }
+    }
+  }
+}

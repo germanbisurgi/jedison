@@ -192,6 +192,9 @@ class InstanceObject extends Instance {
     })
 
     this.children.push(instance)
+    // A child created later (e.g. by the properties toggle) must still take its
+    // x-propertyOrder place instead of staying last (issue #92).
+    this.sortChildrenByPropertyOrder()
     this.value[key] = instance.getValue()
 
     const deactivateNonRequired = getSchemaXOption(this.schema, 'deactivateNonRequired') ?? this.jedison.getOption('deactivateNonRequired')

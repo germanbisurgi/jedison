@@ -394,8 +394,10 @@ import issue79 from './json/issues/issue-79.json'
 import issue82 from './json/issues/issue-82.json'
 import issue84 from './json/issues/issue-84.json'
 import issue86 from './json/issues/issue-86.json'
+import issue92 from './json/issues/issue-92.json'
 import issue93 from './json/issues/issue-93.json'
 import issue94 from './json/issues/issue-94.json'
+import issue95 from './json/issues/issue-95.json'
 import issueEditThenClick from './json/issues/edit-then-click.json'
 import joditAsProp from './json/issues/jodit-as-prop.json'
 import perfCheckbox from './json/issues/perf-checkbox.json'
@@ -621,8 +623,10 @@ export default {
           'issue/issue-82': issue82,
           'issue/issue-84': issue84,
           'issue/issue-86': issue86,
+          'issue/issue-92': issue92,
           'issue/issue-93': issue93,
           'issue/issue-94': issue94,
+          'issue/issue-95': issue95,
           'issue/edit-then-click': issueEditThenClick,
           'issue/jodit-as-prop': joditAsProp,
           'issue/perf-checkbox': perfCheckbox,

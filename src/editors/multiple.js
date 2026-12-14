@@ -151,6 +151,9 @@ class EditorMultiple extends Editor {
       })
     }
 
+    // A read-only instance can't switch types, so the switcher is only noise (issue #95).
+    this.control.switcher.container.style.display = this.instance.isReadOnly() ? 'none' : ''
+
     if (this.disabled || this.instance.isReadOnly()) {
       this.instance.activeInstance.ui.disable()
     } else {

@@ -1,0 +1,12 @@
+{
+  "title": "Issue 92 - a toggled-on property takes its x-propertyOrder place",
+  "type": "object",
+  "x-deactivateNonRequired": true,
+  "x-enablePropertiesToggle": true,
+  "default": { "x": 3, "z": 1 },
+  "properties": {
+    "z": { "type": "integer", "title": "z", "x-propertyOrder": 1 },
+    "y": { "type": "integer", "title": "y", "x-propertyOrder": 2 },
+    "x": { "type": "integer", "title": "x", "x-propertyOrder": 3 }
+  }
+}
