@@ -252,8 +252,12 @@ class Jedison extends EventEmitter {
       path: this.rootName
     })
 
+    // The start value is not a user change, so with showErrors 'change' the
+    // editors must not display its errors yet.
     if (isSet(this.options.data)) {
+      this.settingInitialData = true
       this.root.setValue(this.options.data, false)
+      this.settingInitialData = false
     }
 
     if (this.options.container) {

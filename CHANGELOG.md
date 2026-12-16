@@ -1,3 +1,7 @@
+### 1.32.5
+
+- Fixed validation errors showing on load for the `data` value with `showErrors: 'change'`; they now show only after a change
+
 ### 1.32.4
 
 - Fixed a property turned on with the properties toggle being added last instead of taking its `x-propertyOrder` place (issue #92)

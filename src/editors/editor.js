@@ -86,7 +86,9 @@ class Editor {
 
     const valueChangeHandler = () => {
       this.refreshUI()
-      this.showValidationErrors(this.instance.getErrors())
+      if (!this.instance.jedison.settingInitialData) {
+        this.showValidationErrors(this.instance.getErrors())
+      }
     }
 
     this.instance.on('change', valueChangeHandler)
